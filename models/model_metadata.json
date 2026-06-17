@@ -1,0 +1,51 @@
+{
+  "best_model": "GradientBoosting",
+  "metrics": {
+    "accuracy": 0.8721,
+    "precision": 0.7897,
+    "recall": 0.6348,
+    "f1_score": 0.7038,
+    "roc_auc": 0.9262
+  },
+  "all_results": {
+    "LogisticRegression": {
+      "accuracy": 0.8521,
+      "precision": 0.7312,
+      "recall": 0.6045,
+      "f1_score": 0.6618,
+      "roc_auc": 0.9069
+    },
+    "RandomForest": {
+      "accuracy": 0.8661,
+      "precision": 0.7942,
+      "recall": 0.5946,
+      "f1_score": 0.68,
+      "roc_auc": 0.9191
+    },
+    "GradientBoosting": {
+      "accuracy": 0.8721,
+      "precision": 0.7897,
+      "recall": 0.6348,
+      "f1_score": 0.7038,
+      "roc_auc": 0.9262
+    }
+  },
+  "numerical_columns": [
+    "age",
+    "fnlwgt",
+    "education_num",
+    "capital_gain",
+    "capital_loss",
+    "hours_per_week"
+  ],
+  "categorical_columns": [
+    "workclass",
+    "education",
+    "marital_status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "native_country"
+  ]
+}

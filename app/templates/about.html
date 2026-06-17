@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Model Performance | Income Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="eyebrow">Final Year Project — Machine Learning</div>
+    <h1>Financial Forecasting on Adult's Income</h1>
+    <nav>
+      <a href="/">Predict</a>
+      <a href="/about">Model Performance</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="intro-text">
+      Three classification models were trained and compared on the UCI/Kaggle Adult
+      Census Income dataset (48,842 records, 14 demographic and occupational features).
+      The best performing model by F1-score is used in the live prediction tool.
+    </p>
+
+    <div class="card">
+      <div class="section-title">Model Comparison</div>
+      <table class="metrics-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Accuracy</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1-Score</th>
+            <th>ROC-AUC</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for name, m in all_results.items() %}
+          <tr class="{{ 'best-row' if name == model_name else '' }}">
+            <td>{{ name }}{% if name == model_name %} (selected){% endif %}</td>
+            <td>{{ (m.accuracy * 100) | round(2) }}%</td>
+            <td>{{ (m.precision * 100) | round(2) }}%</td>
+            <td>{{ (m.recall * 100) | round(2) }}%</td>
+            <td>{{ (m.f1_score * 100) | round(2) }}%</td>
+            <td>{{ m.roc_auc | round(3) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Methodology</div>
+      <ul>
+        <li>Missing categorical values imputed using mode substitution.</li>
+        <li>Numerical features standardized using z-score scaling.</li>
+        <li>Categorical features one-hot encoded.</li>
+        <li>80/20 stratified train-test split to preserve class balance.</li>
+        <li>Models compared: Logistic Regression, Random Forest, Gradient Boosting.</li>
+        <li>Best model selected by F1-score on the held-out test set, since the target classes are imbalanced (~76% / 24%).</li>
+      </ul>
+    </div>
+
+    <a href="/" class="btn-secondary">&larr; Back to Predictor</a>
+  </main>
+
+  <footer>
+    Built with scikit-learn &amp; Flask &middot; Trained on the UCI/Kaggle Adult Census Income dataset
+  </footer>
+
+</body>
+</html>
